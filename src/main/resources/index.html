@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Thymeleaf Page</title>
+</head>
+<body>
+
+<h1 th:text="${heading}">Hello Thymeleaf</h1>
+
+<p>Thời gian hiện tại: <span th:text="${now}">--</span></p>
+
+<!-- Ví dụ điều kiện -->
+<div th:if="${isLoggedIn}">
+    <p>Xin chào, <b th:text="${username}">User</b> 👋</p>
+</div>
+<div th:unless="${isLoggedIn}">
+    <p>Bạn chưa đăng nhập</p>
+</div>
+
+<!-- Ví dụ lặp -->
+<ul>
+    <li th:each="item : ${items}" th:text="${item}">Item</li>
+</ul>
+
+</body>
+</html>
